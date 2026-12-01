@@ -2,50 +2,63 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Helpdesk IT')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Aset PC') | IT Helpdesk</title>
+
+    {{-- Bootstrap 5 via CDN --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-blue-50 text-gray-800">
+<body class="bg-light">
 
-    <nav class="bg-white shadow">
-        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="{{ route('categories.index') }}" class="text-xl font-bold text-blue-800">
-                Helpdesk IT
-            </a>
+    {{-- Navbar --}}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('pc-assets.index') }}">IT Helpdesk &ndash; Departemen &amp; Aset PC</a>
 
-            <div class="flex items-center gap-6 text-sm font-medium">
-                <a href="{{ route('complaint.preview') }}" class="text-blue-700 hover:underline">Form Pengaduan</a>
+            {{-- Menu hanya tampil jika user sudah login --}}
+            @auth
+                <div class="navbar-nav ms-auto align-items-lg-center">
+                    <a class="nav-link {{ request()->routeIs('pc-assets.*') ? 'active' : '' }}"
+                       href="{{ route('pc-assets.index') }}">Aset PC</a>
 
-                @auth
-                    <a href="{{ route('categories.index') }}" class="text-blue-700 hover:underline">Kategori Masalah</a>
+                    <span class="navbar-text text-white ms-lg-3 me-lg-3">
+                        Halo, <strong>{{ Auth::user()->name }}</strong>
+                        <span class="badge {{ Auth::user()->isAdmin() ? 'bg-warning text-dark' : 'bg-secondary' }} ms-1">
+                            {{ ucfirst(Auth::user()->role ?? 'user') }}
+                        </span>
+                    </span>
 
-                    <span class="text-gray-500">Halo, {{ auth()->user()->name }}</span>
-
-                    <form action="{{ route('logout') }}" method="POST">
+                    {{-- Logout wajib POST + @csrf --}}
+                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
                         @csrf
-                        <button type="submit" class="bg-red-500 text-white py-2 px-5 rounded-full hover:bg-red-600">
-                            Logout
-                        </button>
+                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
                     </form>
-                @else
-                    <a href="{{ route('login') }}" class="bg-blue-600 text-white py-2 px-5 rounded-full hover:bg-blue-700">
-                        Login
-                    </a>
-                @endauth
-            </div>
+                </div>
+            @endauth
         </div>
     </nav>
 
-    <main class="container mx-auto p-6">
+    <main class="container pb-5">
+
+        {{-- Alert flash message (muncul setelah redirect ->with('success', ...)) --}}
         @if (session('success'))
-            <div class="bg-green-500 text-white p-4 rounded-lg mb-6">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+        @endif
+
+        {{-- Isi halaman dari view anak --}}
         @yield('content')
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
