@@ -8,10 +8,14 @@
     <p class="menu-title">MENU UTAMA</p>
     <nav>
         <a href="{{ route('dashboard') }}">⌂ Dashboard</a>
+        <a href="{{ route('categories.index') }}">☰ Kategori Masalah</a>
         <a href="{{ route('teknisi') }}">♙ Data Teknisi</a>
         <a href="{{ route('keahlian') }}">⚙ Master Keahlian</a>
+        <a href="{{ route('ekspedisi.index') }}">▤ Knowledge Base</a>
+        <a href="{{ route('pc-assets.index') }}">🖥 Aset PC</a>
+        <a href="{{ route('complaint.preview') }}">✉ Form Pengaduan</a>
     </nav>
-    <div class="admin"><b>{{ auth()->user()->name }}</b><small>Administrator</small>
+    <div class="admin"><b>{{ auth()->user()->name }}</b><small>{{ ucfirst(auth()->user()->role ?? 'user') }}</small>
         <form action="{{ route('logout') }}" method="POST">@csrf<button>Logout</button></form>
     </div>
 </aside>

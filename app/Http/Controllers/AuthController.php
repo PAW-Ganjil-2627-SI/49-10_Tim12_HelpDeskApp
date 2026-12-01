@@ -39,7 +39,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             
-            return redirect()->intended(route('pc-assets.index'))
+            return redirect()->intended(route('dashboard'))
                 ->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
         }
 

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.chelsea')
 @section('content')
 <div class="header"><div><h2>Dashboard</h2><p>Ringkasan Modul Teknisi / Support Staff</p></div><a href="{{ route('teknisi') }}" class="btn">+ Tambah Teknisi</a></div>
 <div class="stats">

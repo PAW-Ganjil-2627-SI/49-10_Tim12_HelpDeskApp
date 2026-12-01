@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AdminOnly;
 use App\Http\Middleware\EnsureUserRole;
 use App\Http\Middleware\LogRequestMiddleware;
 use Illuminate\Foundation\Application;
@@ -14,25 +15,24 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // 1. Mendaftarkan alias agar bisa dipanggil singkat di routes/web.php
+        // Alias middleware gabungan (Modul A & Modul D)
         $middleware->alias([
-            'role' => EnsureUserRole::class,
+            'admin'       => AdminOnly::class,
+            'role'        => EnsureUserRole::class,
             'log.request' => LogRequestMiddleware::class,
         ]);
 
-        // 2. Mendaftarkan global middleware untuk semua rute web
+        // Global after-middleware untuk logging semua rute web
         $middleware->web(append: [
             LogRequestMiddleware::class,
         ]);
 
-        // 3. Menentukan tujuan redirect otomatis
+        // Redirect otomatis untuk guest dan user yang sudah login
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
-        $middleware->redirectUsersTo(function (Request $request) {
-            return $request->user()?->isAdmin()
-                ? route('pc-assets.index')
-                : route('pc-assets.index');
-        });
+        $middleware->redirectUsersTo(fn (Request $request) => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
     })->create();

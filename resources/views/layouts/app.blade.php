@@ -13,13 +13,25 @@
     {{-- Navbar --}}
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('pc-assets.index') }}">IT Helpdesk &ndash; Departemen &amp; Aset PC</a>
+            <a class="navbar-brand" href="{{ route('dashboard') }}">IT Helpdesk</a>
 
             {{-- Menu hanya tampil jika user sudah login --}}
             @auth
                 <div class="navbar-nav ms-auto align-items-lg-center">
+                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                       href="{{ route('dashboard') }}">Dashboard</a>
+                    <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
+                       href="{{ route('categories.index') }}">Kategori Masalah</a>
+                    <a class="nav-link {{ request()->routeIs('teknisi*') ? 'active' : '' }}"
+                       href="{{ route('teknisi') }}">Teknisi</a>
+                    <a class="nav-link {{ request()->routeIs('keahlian*') ? 'active' : '' }}"
+                       href="{{ route('keahlian') }}">Keahlian</a>
+                    <a class="nav-link {{ request()->routeIs('ekspedisi.*') ? 'active' : '' }}"
+                       href="{{ route('ekspedisi.index') }}">Knowledge Base</a>
                     <a class="nav-link {{ request()->routeIs('pc-assets.*') ? 'active' : '' }}"
                        href="{{ route('pc-assets.index') }}">Aset PC</a>
+                    <a class="nav-link {{ request()->routeIs('complaint.preview') ? 'active' : '' }}"
+                       href="{{ route('complaint.preview') }}">Form Pengaduan</a>
 
                     <span class="navbar-text text-white ms-lg-3 me-lg-3">
                         Halo, <strong>{{ Auth::user()->name }}</strong>

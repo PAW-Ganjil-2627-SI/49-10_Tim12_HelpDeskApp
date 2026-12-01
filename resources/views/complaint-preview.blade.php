@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.ozella')
 
 @section('title', 'Form Pengaduan Gangguan IT')
 

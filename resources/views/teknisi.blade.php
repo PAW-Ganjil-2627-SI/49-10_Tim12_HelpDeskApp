@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.chelsea')
 @section('content')
 <div class="header"><div><h2>Data Teknisi</h2><p>Pengelolaan profil dan kontak internal teknisi IT</p></div><a href="#form-tambah" class="btn">+ Tambah Teknisi</a></div>
 @if(session('success'))<p class="success">{{ session('success') }}</p>@endif
