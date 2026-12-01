@@ -2,44 +2,59 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman login
-    public function showLogin()
+    
+    public function showLogin(): View
     {
         return view('auth.login');
     }
 
-    // Memproses login
-    public function login(Request $request)
+    
+    public function login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email'    => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+        $credentials = $request->validate(
+            [
+                'email'    => ['required', 'email'],
+                'password' => ['required', 'string'],
+            ],
+            [
+                'required' => ':attribute wajib diisi.',
+                'email'    => 'Format :attribute tidak valid.',
+            ],
+            [
+                'email'    => 'Email',
+                'password' => 'Password',
+            ]
+        );
 
-        // Auth::attempt mencocokkan email dan password (hash) dengan tabel users
+        
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            
             $request->session()->regenerate();
 
-            // intended: kembali ke halaman yang tadi dituju, atau ke daftar kategori
-            return redirect()->intended(route('categories.index'))
+            
+            return redirect()->intended(route('pc-assets.index'))
                 ->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
         }
 
+        
         return back()
             ->withErrors(['email' => 'Email atau password salah.'])
             ->onlyInput('email');
     }
 
-    // Logout
-    public function logout(Request $request)
+    
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
 
+        
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

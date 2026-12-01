@@ -4,26 +4,17 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Password otomatis di-hash karena model User memakai cast 'hashed'
         User::updateOrCreate(
-            ['email' => 'admin@helpdesk.test'],
+            ['email' => 'admin@telkomuniversity.ac.id'],
             [
-                'name'     => 'Admin Helpdesk',
-                'password' => 'password123', 
-                'role'     => 'admin', 
-            ]
-        );
-         User::updateOrCreate(
-            ['email' => 'viewer@helpdesk.test'],
-            [
-                'name'     => 'Viewer Helpdesk',
-                'password' => 'viewer123',
-                'role'     => 'viewer',
+                'name'     => 'Admin IT Support',
+                'password' => Hash::make('password'),
             ]
         );
     }
