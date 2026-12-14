@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/pc-assets');
 
-// 1. Guest Middleware & Throttle (Rate Limiting pada Form Login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])
@@ -14,17 +13,9 @@ Route::middleware('guest')->group(function () {
         ->name('login.process');
 });
 
-// 2. Proteksi Wajib Login (auth)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // 3. Akses untuk kedua role: Admin dan User biasa
-    Route::middleware('role:admin,user')->group(function () {
-        Route::get('/pc-assets', [PcAssetController::class, 'index'])->name('pc-assets.index');
-        Route::get('/pc-assets/{pc_asset}', [PcAssetController::class, 'show'])->name('pc-assets.show');
-    });
-
-    // 4. Akses khusus Admin untuk aksi CRUD
     Route::middleware('role:admin')->group(function () {
         Route::get('/pc-assets/create', [PcAssetController::class, 'create'])->name('pc-assets.create');
         Route::post('/pc-assets', [PcAssetController::class, 'store'])->name('pc-assets.store');
@@ -32,4 +23,15 @@ Route::middleware('auth')->group(function () {
         Route::match(['put', 'patch'], '/pc-assets/{pc_asset}', [PcAssetController::class, 'update'])->name('pc-assets.update');
         Route::delete('/pc-assets/{pc_asset}', [PcAssetController::class, 'destroy'])->name('pc-assets.destroy');
     });
+
+    
+    Route::middleware('role:admin,user')->group(function () {
+        Route::get('/pc-assets', [PcAssetController::class, 'index'])->name('pc-assets.index');
+        Route::get('/pc-assets/{pc_asset}', [PcAssetController::class, 'show'])->name('pc-assets.show');
+    });
+});
+
+
+Route::get('/api/pc-assets', function () {
+    return \App\Models\PcAsset::all();
 });
